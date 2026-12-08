@@ -1,0 +1,62 @@
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install MinGW-w64 i686 toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++-mingw-w64-i686-win32 binutils-mingw-w64-i686 zip
+
+      - name: Test and cross-compile
+        run: MINGW_PREFIX=/usr ./build.sh all
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SimpleLabel-win32
+          path: |
+            dist/
+            README.md
+            README.zh-CN.md
+            LICENSE
+
+      - name: Validate release tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          case "$TAG" in
+            v[0-9A-Za-z._-]*) ;;
+            *) echo "unsupported release tag: $TAG"; exit 1 ;;
+          esac
+
+      - name: Create GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          VERSION="${TAG#v}"
+          mkdir -p package
+          cp -r dist/* package/
+          cp README.md README.zh-CN.md LICENSE package/
+          (cd package && zip -r "../SimpleLabel-${VERSION}-win32.zip" .)
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" \
+              "SimpleLabel-${VERSION}-win32.zip" --clobber
+          else
+            gh release create "$TAG" \
+              "SimpleLabel-${VERSION}-win32.zip" --generate-notes
+          fi

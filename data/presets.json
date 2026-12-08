@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "presets": [
+    {"name": "30x10", "widthMm": 30, "heightMm": 10},
+    {"name": "40x20", "widthMm": 40, "heightMm": 20},
+    {"name": "50x30", "widthMm": 50, "heightMm": 30},
+    {"name": "60x40", "widthMm": 60, "heightMm": 40}
+  ]
+}
