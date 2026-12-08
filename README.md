@@ -55,8 +55,8 @@ sudo apt-get install g++-mingw-w64-i686-win32 binutils-mingw-w64-i686
 MINGW_PREFIX=/usr ./build.sh all
 ```
 
-`build.sh` defaults to `/home/ubuntu/toolchains/linux-mingw/usr`; override it
-with `MINGW_PREFIX` when your toolchain lives elsewhere.
+`build.sh` defaults to `/usr`; override it with `MINGW_PREFIX` when your
+toolchain lives elsewhere (for example a local MinGW-w64 installation).
 
 | Command | Result |
 |---|---|

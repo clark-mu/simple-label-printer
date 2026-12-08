@@ -49,8 +49,8 @@ sudo apt-get install g++-mingw-w64-i686-win32 binutils-mingw-w64-i686
 MINGW_PREFIX=/usr ./build.sh all
 ```
 
-`build.sh` 默认工具链路径是 `/home/ubuntu/toolchains/linux-mingw/usr`，可用
-`MINGW_PREFIX` 覆盖。
+`build.sh` 默认工具链路径是 `/usr`，可用 `MINGW_PREFIX` 指向自定义
+MinGW-w64 安装路径。
 
 | 命令 | 结果 |
 |---|---|
